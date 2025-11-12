@@ -1,0 +1,221 @@
+{
+  "_documentation": "📋 CRUD completo de Usuarios Admin - Ejemplos de uso para frontend",
+  "endpoints_users": {
+    "GET_USER_BY_ID": {
+      "_comment": "🔹 Obtener usuario específico por ID (incluye sus propios registros)",
+      "method": "GET",
+      "url": "http://localhost:8000/users/1/",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN"
+      },
+      "response_success": {
+        "success": true,
+        "user": {
+          "id": 1,
+          "username": "admin",
+          "nombre": "Juan",
+          "apellido": "Administrador",
+          "full_name": "Juan Administrador",
+          "correo": "admin@example.com",
+          "rol": "admin",
+          "is_admin": true,
+          "activo": true,
+          "fecha_registro": "2025-01-15T10:30:00",
+          "ultimo_login": "2025-10-26T12:00:00",
+          "license_key": "ACII06CNC6W0VVQB",
+          "formatted_license": "ACII-06CN-C6W0-VVQB",
+          "tipo_tienda": "general",
+          "nombre_tienda": "Mi Tienda",
+          "telefono_tienda": "+52 123 456 7890",
+          "direccion_tienda": "Calle Principal 123",
+          "rfc_tienda": "ABC123456789",
+          "clave_interior": "A1",
+          "codigo_postal": "12345",
+          "consultado_por": "Juan Administrador",
+          "consultado_en": "2025-10-26T12:00:00.000Z"
+        }
+      }
+    },
+    "GET_LIST_USERS": {
+      "_comment": "🔹 Listar todos los usuarios admin",
+      "method": "GET",
+      "url": "http://localhost:8000/users/list/",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN"
+      },
+      "response_success": {
+        "success": true,
+        "message": "Se encontraron 2 usuarios",
+        "users": [
+          {
+            "id": 1,
+            "username": "admin",
+            "nombre": "Juan",
+            "apellido": "Administrador",
+            "full_name": "Juan Administrador",
+            "correo": "admin@example.com",
+            "rol": "admin",
+            "is_admin": true,
+            "activo": true,
+            "fecha_registro": "2025-01-15T10:30:00",
+            "ultimo_login": "2025-10-26T12:00:00",
+            "license_key": "ACII06CNC6W0VVQB",
+            "formatted_license": "ACII-06CN-C6W0-VVQB",
+            "tipo_tienda": "general",
+            "nombre_tienda": "Mi Tienda",
+            "telefono_tienda": "+52 123 456 7890",
+            "direccion_tienda": "Calle Principal 123",
+            "rfc_tienda": "ABC123456789",
+            "clave_interior": "A1",
+            "codigo_postal": "12345"
+          },
+          {
+            "id": 2,
+            "username": "admin2",
+            "nombre": "María",
+            "apellido": "Supervisor",
+            "full_name": "María Supervisor",
+            "correo": "maria@example.com",
+            "rol": "admin",
+            "is_admin": true,
+            "activo": true,
+            "fecha_registro": "2025-02-01T14:45:00",
+            "ultimo_login": "2025-10-25T09:30:00",
+            "license_key": "DEF789GHIJKLMNOP",
+            "formatted_license": "DEF7-89GH-IJKL-MNOP",
+            "tipo_tienda": "farmacia",
+            "nombre_tienda": "Farmacia Central",
+            "telefono_tienda": "+52 987 654 3210",
+            "direccion_tienda": "Av. Principal 456",
+            "rfc_tienda": "DEF987654321",
+            "clave_interior": "B2",
+            "codigo_postal": "54321"
+          }
+        ],
+        "total": 2
+      }
+    },
+    "PUT_UPDATE_USER": {
+      "_comment": "🔹 Actualizar usuario admin completo",
+      "method": "PUT",
+      "url": "http://localhost:8000/users/1/update/",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "nombre": "Juan Carlos",
+        "apellido": "Administrador Principal",
+        "correo": "juan.carlos@example.com",
+        "tipo_tienda": "abarrotes",
+        "nombre_tienda": "Super Abarrotes Juan",
+        "telefono_tienda": "+52 123 456 7999",
+        "direccion_tienda": "Calle Principal 789, Col. Centro",
+        "rfc_tienda": "ABC123456789",
+        "clave_interior": "A1",
+        "codigo_postal": "12345"
+      },
+      "response_success": {
+        "success": true,
+        "message": "Usuario Juan Carlos Administrador Principal actualizado exitosamente",
+        "user": {
+          "id": 1,
+          "username": "admin",
+          "nombre": "Juan Carlos",
+          "apellido": "Administrador Principal",
+          "full_name": "Juan Carlos Administrador Principal",
+          "correo": "juan.carlos@example.com",
+          "rol": "admin",
+          "is_admin": true,
+          "activo": true,
+          "fecha_registro": "2025-01-15T10:30:00",
+          "ultimo_login": "2025-10-26T12:00:00",
+          "license_key": "ACII06CNC6W0VVQB",
+          "formatted_license": "ACII-06CN-C6W0-VVQB",
+          "tipo_tienda": "abarrotes",
+          "nombre_tienda": "Super Abarrotes Juan",
+          "telefono_tienda": "+52 123 456 7999",
+          "direccion_tienda": "Calle Principal 789, Col. Centro",
+          "rfc_tienda": "ABC123456789",
+          "clave_interior": "A1",
+          "codigo_postal": "12345",
+          "actualizado_por": "Juan Carlos Administrador Principal",
+          "actualizado_en": "2025-10-26T12:00:00.000Z"
+        }
+      }
+    },
+    "DELETE_USER": {
+      "_comment": "🔹 Eliminar usuario admin (no puede eliminarse a sí mismo)",
+      "method": "DELETE",
+      "url": "http://localhost:8000/users/2/delete/",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN"
+      },
+      "response_success": {
+        "success": true,
+        "message": "Usuario María Supervisor eliminado exitosamente",
+        "deleted_user": {
+          "id": 2,
+          "username": "admin2",
+          "nombre": "María",
+          "apellido": "Supervisor",
+          "full_name": "María Supervisor",
+          "rol": "admin"
+        }
+      }
+    },
+    "GET_ADMIN_PROFILE": {
+      "_comment": "🔹 Obtener perfil del usuario admin logueado",
+      "method": "GET",
+      "url": "http://localhost:8000/users/admin/profile/",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN"
+      },
+      "response_success": {
+        "success": true,
+        "user": {
+          "id": 1,
+          "username": "admin",
+          "nombre": "Juan",
+          "apellido": "Administrador",
+          "full_name": "Juan Administrador",
+          "correo": "admin@example.com",
+          "rol": "admin",
+          "is_admin": true,
+          "activo": true,
+          "fecha_registro": "2025-01-15T10:30:00",
+          "ultimo_login": "2025-10-26T12:00:00",
+          "license_key": "ACII06CNC6W0VVQB",
+          "formatted_license": "ACII-06CN-C6W0-VVQB",
+          "tipo_tienda": "general",
+          "nombre_tienda": "Mi Tienda",
+          "telefono_tienda": "+52 123 456 7890",
+          "direccion_tienda": "Calle Principal 123",
+          "rfc_tienda": "ABC123456789",
+          "clave_interior": "A1",
+          "codigo_postal": "12345"
+        }
+      }
+    }
+  },
+  "casos_uso": {
+    "ver_propios_registros": {
+      "_comment": "🔹 Un admin puede ver sus propios registros usando GET /users/{su_id}/",
+      "ejemplo": "GET /users/1/ con token del usuario ID 1"
+    },
+    "ver_otros_admins": {
+      "_comment": "🔹 Un admin puede ver otros usuarios admin usando GET /users/{otro_id}/",
+      "ejemplo": "GET /users/2/ con token del usuario ID 1"
+    },
+    "listar_todos": {
+      "_comment": "🔹 Un admin puede listar todos los usuarios usando GET /users/list/",
+      "ejemplo": "GET /users/list/ con cualquier token admin"
+    }
+  },
+  "seguridad": {
+    "requiere_token": true,
+    "solo_admins": true,
+    "cors_enabled": true,
+    "auto_delete_protection": "No puede eliminarse a sí mismo"
+  }
+}

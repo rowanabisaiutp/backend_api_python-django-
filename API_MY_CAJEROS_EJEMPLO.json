@@ -1,0 +1,117 @@
+{
+  "_documentation": "📋 Endpoint para obtener cajeros creados por el admin logueado",
+  "endpoint": {
+    "GET_MY_CAJEROS": {
+      "_comment": "🔹 Obtener solo los cajeros creados por el admin que está logueado",
+      "method": "GET",
+      "url": "http://localhost:8000/users/cajeros/my/",
+      "headers": {
+        "Authorization": "Bearer YOUR_JWT_TOKEN"
+      },
+      "response_success": {
+        "success": true,
+        "message": "Se encontraron 3 cajeros creados por Juan Administrador",
+        "admin": {
+          "id": 1,
+          "username": "admin",
+          "full_name": "Juan Administrador"
+        },
+        "cajeros": [
+          {
+            "id": 1,
+            "codigo_cajero": "CAJ001",
+            "nombre": "María",
+            "apellido": "García",
+            "username": "mariacajero",
+            "full_name": "María García",
+            "correo": "maria@example.com",
+            "telefono": "+52 123 456 7890",
+            "direccion": "Calle Principal 123",
+            "fecha_nacimiento": "1990-05-15",
+            "tipo_tienda": "farmacia",
+            "turno": "matutino",
+            "estado": "activo",
+            "salario_base": 8000.00,
+            "fecha_contratacion": "2025-01-15",
+            "fecha_creacion": "2025-01-15T10:30:00",
+            "creado_por": "Juan Administrador",
+            "notas": "Cajero especializado en productos farmacéuticos",
+            "is_active": true
+          },
+          {
+            "id": 2,
+            "codigo_cajero": "CAJ002",
+            "nombre": "Carlos",
+            "apellido": "López",
+            "username": "carloscajero",
+            "full_name": "Carlos López",
+            "correo": "carlos@example.com",
+            "telefono": "+52 987 654 3210",
+            "direccion": "Av. Secundaria 456",
+            "fecha_nacimiento": "1985-08-20",
+            "tipo_tienda": "abarrotes",
+            "turno": "vespertino",
+            "estado": "activo",
+            "salario_base": 8500.00,
+            "fecha_contratacion": "2025-02-01",
+            "fecha_creacion": "2025-02-01T14:45:00",
+            "creado_por": "Juan Administrador",
+            "notas": "Experiencia en tiendas de abarrotes",
+            "is_active": true
+          },
+          {
+            "id": 3,
+            "codigo_cajero": "CAJ003",
+            "nombre": "Ana",
+            "apellido": "Martínez",
+            "username": "anacajero",
+            "full_name": "Ana Martínez",
+            "correo": "ana@example.com",
+            "telefono": "+52 555 123 4567",
+            "direccion": "Calle Norte 789",
+            "fecha_nacimiento": "1992-12-10",
+            "tipo_tienda": "general",
+            "turno": "mixto",
+            "estado": "activo",
+            "salario_base": 9000.00,
+            "fecha_contratacion": "2025-03-10",
+            "fecha_creacion": "2025-03-10T09:15:00",
+            "creado_por": "Juan Administrador",
+            "notas": "Cajero versátil para cualquier tipo de tienda",
+            "is_active": true
+          }
+        ],
+        "total": 3,
+        "consultado_en": "2025-10-26T12:00:00.000Z"
+      }
+    }
+  },
+  "diferencias_endpoints": {
+    "GET_ALL_CAJEROS": {
+      "_comment": "🔹 Muestra TODOS los cajeros del sistema (creados por cualquier admin)",
+      "url": "GET /users/cajeros/list/",
+      "filtro": "Ninguno - muestra todos"
+    },
+    "GET_MY_CAJEROS": {
+      "_comment": "🔹 Muestra SOLO los cajeros creados por el admin logueado",
+      "url": "GET /users/cajeros/my/",
+      "filtro": "creado_por = admin_actual"
+    }
+  },
+  "casos_uso": {
+    "admin_ver_sus_cajeros": {
+      "_comment": "🔹 Un admin quiere ver solo los cajeros que él creó",
+      "ejemplo": "Admin Juan logueado → GET /users/cajeros/my/ → Ve solo sus 3 cajeros"
+    },
+    "admin_ver_todos_cajeros": {
+      "_comment": "🔹 Un admin quiere ver todos los cajeros del sistema",
+      "ejemplo": "Admin Juan logueado → GET /users/cajeros/list/ → Ve cajeros de todos los admins"
+    }
+  },
+  "seguridad": {
+    "requiere_token": true,
+    "solo_admins": true,
+    "filtro_automatico": "Solo muestra cajeros creados por el admin logueado",
+    "cors_enabled": true
+  }
+}
