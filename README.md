@@ -1,225 +1,225 @@
-# SEENVE POS - Sistema de Punto de Venta
+# Backend API POS — Django
 
-## Descripción General
+Backend / API REST para un **sistema de punto de venta (POS)** llamado **SEENVE POS**: gestiona usuarios administradores, cajeros, licencias de activación del POS, productos (con campos para farmacia, abarrotes y tienda general) y ventas. Está hecho con **Django 5.2** y **MySQL**, y se autentica con **JWT**.
 
-SEENVE POS es un sistema completo de punto de venta desarrollado en Flutter que permite gestionar inventario, procesar ventas y generar reportes para diferentes tipos de establecimientos comerciales.
-
-## Características Principales
-
-- **Gestión de Inventario**: Control de stock en tiempo real con alertas automáticas
-- **Ventas Rápidas**: Procesamiento ágil de ventas con códigos de barras
-- **Reportes Detallados**: Análisis de ventas con gráficos y estadísticas
-- **Clientes VIP**: Gestión de base de clientes y programas de lealtad
-- **Backup Automático**: Datos seguros en la nube
-- **Multiplataforma**: Compatible con Windows, macOS, Linux, iOS y Android
-
-## Tipos de Tienda Soportados
-
-El sistema está configurado para tres tipos principales de establecimientos:
-
-### 1. Farmacia de Medicinas
-**Especializada en medicamentos y productos de salud**
-
-#### Categorías de Productos:
-- Analgésicos y Antiinflamatorios
-- Antibióticos
-- Medicamentos para Diabetes
-- Medicamentos Cardiovasculares
-- Medicamentos Respiratorios
-- Vitaminas y Suplementos
-- Medicamentos Gastrointestinales
-- Medicamentos Dermatológicos
-- Medicamentos Oftálmicos
-- Medicamentos Neurológicos
-- Medicamentos Controlados
-- Productos de Venta Libre
-- Primeros Auxilios
-- Cuidado Personal
-- Productos para Bebés
-- Otros
-
-#### Campos Específicos para Farmacia:
-
-**Información Farmacéutica:**
-- **Registro Sanitario COFEPRIS**: Número de registro sanitario oficial
-- **Número de Lote**: Identificador del lote de fabricación
-- **Fecha de Caducidad**: Fecha de vencimiento del producto
-- **Laboratorio**: Empresa farmacéutica fabricante
-- **Principio Activo**: Sustancia activa del medicamento
-- **Concentración**: Dosificación del principio activo
-- **Forma Farmacéutica**: Presentación (tableta, jarabe, inyección, etc.)
-- **Vía de Administración**: Cómo se administra el medicamento
-- **Categoría de Venta**: Clasificación de venta (controlado, libre, etc.)
-- **Edad Mínima**: Restricción de edad para la venta
-- **Temperatura de Almacenamiento**: Condiciones de conservación
-- **Requiere Receta Médica**: Indicador si necesita prescripción
-
-### 2. Tienda de Abarrotes
-**Especializada en alimentos y bebidas**
-
-#### Categorías de Productos:
-- Bebidas
-- Aceites
-- Frutos Secos
-- Cereales
-- Endulzantes
-- Superalimentos
-- Lácteos
-- Snacks
-- Carnes
-- Verduras
-- Frutas
-- Panadería
-- Congelados
-- Enlatados
-- Otros
-
-### 3. Tienda General
-**Productos diversos y variados**
-
-#### Categorías de Productos:
-- Bebidas
-- Aceites
-- Frutos Secos
-- Cereales
-- Endulzantes
-- Superalimentos
-- Lácteos
-- Snacks
-- Cuidado Personal
-- Limpieza
-- Papelería
-- Otros
-
-## Campos de Productos Comunes
-
-### Campos Básicos (Todos los tipos de tienda)
-- **Nombre del Producto**: Nombre comercial del producto
-- **Código**: Código interno del producto
-- **Categoría**: Clasificación del producto según el tipo de tienda
-- **Precio**: Precio de venta al público
-- **Stock Actual**: Cantidad disponible en inventario
-- **Stock Mínimo**: Nivel mínimo para alertas de reabastecimiento
-
-### Campos Opcionales Adicionales
-- **Código de Barras**: Código EAN/UPC para escaneo
-- **Marca**: Marca comercial del producto
-- **Proveedor**: Empresa que suministra el producto
-- **Ubicación**: Lugar físico del producto en la tienda
-- **Descripción**: Descripción detallada del producto
-- **Imagen**: Fotografía del producto
-- **SKU**: Código único de producto
-- **Peso**: Peso del producto
-- **Dimensiones**: Medidas del producto
-- **País de Origen**: País donde fue fabricado
-- **Garantía (meses)**: Tiempo de garantía en meses
-- **Precio de Compra**: Costo de adquisición
-- **Margen de Ganancia**: Porcentaje de ganancia
-- **Descuento**: Descuento aplicable
-- **Impuesto**: Impuesto aplicable
-- **Stock Máximo**: Capacidad máxima de almacenamiento
-- **Punto de Reorden**: Nivel para solicitar reabastecimiento
-- **Activo**: Estado del producto (activo/inactivo)
-- **Vendible**: Si está disponible para venta
-- **Visible al Público**: Si aparece en catálogo público
-- **Destacado**: Producto promocional
-- **Etiquetas**: Tags adicionales para clasificación
-
-### Campos SAT (Facturación)
-- **Clave Producto SAT**: Código del catálogo SAT
-- **Clave Unidad SAT**: Unidad de medida según SAT
-- **Unidad de Medida**: Unidad de venta (pieza, kg, litro, etc.)
-
-## Funcionalidades del Sistema
-
-### 1. Módulo de Inventario
-- **Gestión de Productos**: Agregar, editar y eliminar productos
-- **Control de Stock**: Monitoreo en tiempo real del inventario
-- **Alertas de Stock**: Notificaciones cuando el stock está bajo
-- **Categorización**: Organización por categorías específicas del tipo de tienda
-- **Búsqueda y Filtros**: Encontrar productos rápidamente
-- **Estadísticas**: Métricas de inventario y rotación
-- **Importación/Exportación**: Carga masiva de productos
-
-### 2. Módulo de Ventas (POS)
-- **Carrito de Compras**: Agregar productos al carrito de venta
-- **Escaneo de Códigos**: Lectura de códigos de barras
-- **Búsqueda de Productos**: Encontrar productos por nombre o código
-- **Múltiples Métodos de Pago**: Efectivo, tarjeta, transferencia
-- **Descuentos**: Aplicar descuentos a productos o venta total
-- **Clientes**: Gestión de información del cliente
-- **Recibos**: Generación automática de recibos de venta
-- **Corte de Caja**: Cierre diario con resumen de ventas
-
-### 3. Módulo de Caja
-- **Apertura de Caja**: Inicio de sesión con monto inicial
-- **Sesiones de Caja**: Control de sesiones de trabajo
-- **Corte de Caja**: Cierre con conteo de efectivo
-- **Reportes de Caja**: Resúmenes de ventas y movimientos
-- **Control de Acceso**: Seguridad en las operaciones de caja
-
-### 4. Módulo de Reportes
-- **Ventas Diarias**: Reporte de ventas por día
-- **Productos Más Vendidos**: Análisis de productos populares
-- **Inventario**: Reportes de stock y rotación
-- **Gráficos**: Visualizaciones de datos de ventas
-- **Exportación**: Generar reportes en diferentes formatos
-
-### 5. Módulo de Configuración
-- **Configuración de Tienda**: Establecer tipo de negocio
-- **Usuarios**: Gestión de usuarios del sistema
-- **Permisos**: Control de acceso por rol
-- **Backup**: Configuración de respaldos automáticos
-- **Impresoras**: Configuración de dispositivos de impresión
-
-## Flujo de Trabajo
-
-### Configuración Inicial
-1. **Selección de Tipo de Tienda**: Elegir entre Farmacia, Abarrotes o General
-2. **Configuración de Licencia**: Activar el producto con clave de licencia
-3. **Configuración de Usuario**: Crear cuenta de administrador
-
-### Operación Diaria
-1. **Apertura de Caja**: Iniciar sesión con monto inicial
-2. **Gestión de Inventario**: Revisar y actualizar productos
-3. **Procesamiento de Ventas**: Atender clientes y registrar ventas
-4. **Corte de Caja**: Cerrar sesión con resumen de operaciones
-
-### Mantenimiento
-1. **Actualización de Productos**: Mantener información actualizada
-2. **Reabastecimiento**: Solicitar productos cuando el stock está bajo
-3. **Análisis de Reportes**: Revisar métricas de ventas e inventario
-4. **Backup de Datos**: Realizar respaldos regulares
-
-## Requisitos del Sistema
-
-### Mínimos
-- **Sistema Operativo**: Windows 10, macOS 10.14, Ubuntu 18.04, iOS 12, Android 8.0
-- **Memoria RAM**: 4 GB
-- **Almacenamiento**: 2 GB de espacio libre
-- **Pantalla**: Resolución mínima 1024x768
-
-### Recomendados
-- **Memoria RAM**: 8 GB o más
-- **Almacenamiento**: 10 GB de espacio libre
-- **Pantalla**: Resolución 1920x1080 o superior
-- **Conexión a Internet**: Para sincronización y respaldos
-
-## Instalación y Configuración
-
-1. **Descarga**: Obtener la aplicación desde el repositorio oficial
-2. **Instalación**: Seguir las instrucciones del instalador
-3. **Primera Configuración**: Ejecutar el asistente de configuración inicial
-4. **Activación**: Ingresar la clave de licencia válida
-5. **Configuración de Tienda**: Seleccionar el tipo de establecimiento
-6. **Configuración de Usuario**: Crear cuenta de administrador
-
-## Soporte y Contacto
-
-Para soporte técnico, reportar errores o solicitar nuevas funcionalidades, contactar al equipo de desarrollo a través de los canales oficiales del proyecto.
+> Este repositorio contiene **solo el backend (API)**. La versión anterior de este README describía una aplicación completa en Flutter; la app cliente, la interfaz gráfica y módulos como caja, reportes o respaldos **no están en este repositorio**.
 
 ---
 
-**Versión**: 1.0.0  
-**Última Actualización**: Diciembre 2024  
-**Desarrollado por**: Equipo SEENVE
+## 1. Explicación no técnica
+
+### ¿Qué es y para qué sirve?
+
+Es el "cerebro" de un punto de venta: un servicio web al que se conecta una aplicación (por ejemplo, la caja de una tienda) para **registrar usuarios, activar licencias, administrar el catálogo de productos y guardar las ventas**. No tiene pantallas propias para el público: se usa a través de peticiones HTTP (una API) y del panel de administración de Django.
+
+### ¿Qué permite hacer?
+
+| Área | Qué hace |
+|---|---|
+| **Administradores** | Registro con datos de la tienda (nombre, RFC, dirección, tipo de tienda: farmacia, abarrotes o general), inicio/cierre de sesión y perfil |
+| **Licencias** | Al registrar un administrador se genera una clave de 16 caracteres (formato `XXXX-XXXX-XXXX-XXXX`); el POS se verifica y activa con esa clave |
+| **Cajeros** | Un administrador puede crear, listar, consultar, actualizar, cambiar de tipo de tienda y eliminar cajeros (con turno, estado, salario, etc.); el cajero inicia sesión con su usuario y su código de cajero |
+| **Productos** | Alta, consulta, búsqueda/filtros, edición y baja de productos con muchos campos: precio, stock, stock mínimo, categoría, código de barras, marca, proveedor, datos fiscales SAT y campos farmacéuticos (COFEPRIS, lote, caducidad, principio activo, receta, etc.) |
+| **Ventas** | Registrar ventas con varios productos, método de pago, descuentos e impuestos; consultar ventas por venta, con filtros (vendedor, estado, fechas) o por cajero |
+| **Generador de licencias** | Endpoints para generar claves al azar en lote y validar el formato de una clave |
+
+### ¿Qué NO incluye (aunque el README anterior lo mencionaba)?
+
+- No hay **caja** (apertura/cierre/corte), **reportes**, **backup**, **impresoras** ni gestión de **clientes** por API (existe el modelo de cliente en la base, pero no tiene endpoints).
+- No hay app Flutter ni interfaz web: solo la API.
+- Al crear una venta **no se descuenta el stock** ni se recalculan los totales en el servidor: los importes y cantidades los envía quien llama a la API.
+- El login de cajeros **no entrega un token**: devuelve los datos del cajero, pero no sirve para autenticarse después en los endpoints protegidos.
+- No hay pruebas automáticas ni configuración de despliegue (Docker, CI, etc.).
+
+### Avisos importantes de seguridad
+
+- **No lo expongas a internet tal como está**: tiene `DEBUG = True`, claves y contraseñas de base de datos escritas en el código, CORS abierto a cualquier origen y `SECRET_KEY` de desarrollo.
+- El registro de administradores **guarda la contraseña en texto plano** en el campo `password_hash` (además de la contraseña cifrada de Django).
+- Al cerrar sesión o renovar el token, **los tokens anteriores no quedan realmente invalidados**.
+- Cualquier usuario autenticado (no solo un administrador) puede crear ventas y administrar productos.
+- Los endpoints para generar licencias al azar **no las guardan en la base de datos** y, por una inconsistencia de rutas, requieren token aunque su código no lo pida.
+
+---
+
+## 2. Resumen técnico
+
+### Stack
+
+| Capa | Tecnología |
+|---|---|
+| Lenguaje / framework | **Python** + **Django 5.2.7** (proyecto `adminpos`, apps en `src/apps/`) |
+| Base de datos | **MySQL** (`ENGINE: mysql.connector.django`, BD `admin_pos` en `localhost:3306`) |
+| Autenticación | **JWT** con `djangorestframework-simplejwt` + middleware propio (`JWTMiddleware`) y `PyJWT` para decodificar |
+| Librerías declaradas en `INSTALLED_APPS` | `djangorestframework`, `rest_framework_simplejwt`, `django-cors-headers` |
+| API | Vistas función de Django que devuelven `JsonResponse` (no se usan `APIView`/ViewSets de DRF; DRF solo aporta los tokens) |
+| Dependencias | **No hay `requirements.txt`**; según imports y settings: Django 5.2.7, djangorestframework, djangorestframework-simplejwt, django-cors-headers, mysql-connector-python, PyJWT |
+
+### Estructura del proyecto
+
+```
+.
+├── manage.py                       # DJANGO_SETTINGS_MODULE = adminpos.settings
+├── adminpos/
+│   ├── settings.py                 # Settings reales (apps, MySQL, JWT, CORS)
+│   └── urls.py                     # /admin/, /users/, /sales/ y licencias en la raíz
+├── src/
+│   ├── apps/
+│   │   ├── users/                  # Users (usuario custom), Cajero; login, JWT, CRUD y licencias de usuario
+│   │   │   ├── models.py           # Users, Cajero
+│   │   │   ├── forms.py            # AdminRegistrationForm, UserLoginForm, CajeroRegistrationForm
+│   │   │   ├── views.py            # ~1,750 líneas con todos los endpoints de usuarios/cajeros/licencias
+│   │   │   ├── urls.py
+│   │   │   └── migrations/         # 0001 … 0009
+│   │   ├── sales/                  # Product, Sale, SaleItem, Client; ventas y productos
+│   │   │   ├── models.py
+│   │   │   ├── views.py            # Ventas
+│   │   │   ├── views_products.py   # CRUD de productos
+│   │   │   ├── forms.py            # Formularios (definidos, no usados por las vistas)
+│   │   │   ├── urls.py
+│   │   │   └── migrations/         # 0001, 0002
+│   │   └── license/                # License + generador de claves
+│   │       ├── models.py           # License
+│   │       ├── views.py            # info, generate, validate
+│   │       ├── signals.py          # Crea License al registrarse un admin (post_save de Users)
+│   │       ├── apps.py             # ready() registra signals
+│   │       ├── urls.py
+│   │       └── migrations/         # 0001
+│   ├── core/settings.py            # Copia suelta de la config de BD; NO se usa
+│   ├── middleware/jwt_middleware.py
+│   └── utils/
+│       ├── jwt_utils.py            # JWTManager: generar, verificar, blacklistear
+│       └── license_generator.py    # Claves aleatorias de 16 caracteres A-Z + 0-9
+├── api/                            # App scaffold (models/views/admin/tests vacíos); NO está instalada
+├── db.sql                          # Esquema SQL legacy (MySQL) — no coincide con las migraciones
+├── db.sqlite3                      # SQLite versionado — no se usa (la BD configurada es MySQL)
+├── ADD_TIPO_TIENDA_TO_SELLERS.sql  # ALTER TABLE sobre tabla `sellers` inexistente en los modelos
+├── API_USERS_EJEMPLOS.json         # Ejemplos de peticiones/respuestas de usuarios
+├── API_MY_CAJEROS_EJEMPLO.json     # Ejemplo de /users/cajeros/my/
+├── package-lock.json               # Lockfile de Node sin package.json; residual
+└── README.md
+```
+
+### Configuración y autenticación
+
+- **Settings:** `adminpos/settings.py`. `AUTH_USER_MODEL = 'users.Users'`; `LANGUAGE_CODE = 'en-us'`, `TIME_ZONE = 'UTC'`.
+- **JWT (`SIMPLE_JWT`):** `access` de 60 minutos, `refresh` de 7 días, algoritmo HS256 firmado con `SECRET_KEY`; claims personalizados `user_id`, `username`, `email`, `rol`, `full_name`.
+- **Middleware propio (`src/middleware/jwt_middleware.py`):** intercepta todas las peticiones salvo las rutas exentas y exige `Authorization: Bearer <token>`; si el token es válido carga el usuario en `request.user`.
+  - **Rutas exentas:** `/users/login/`, `/users/cajeros/login/`, `/users/admin/register/`, `/users/verify/license/`, `/users/activate/pos/`, `/admin/`, `/static/`, `/media/`.
+  - Todo lo demás (incluidos `/users/refresh/`, `/users/logout/`, `/users/list/`, `/sales/...`, `/api/generate/`, `/api/validate/`) requiere token.
+- **Login de usuarios (`POST /users/login/`):** body `{ "username", "password" }` → `authenticate()` de Django; devuelve tokens + datos del usuario. En el registro de administrador el `username` se asigna igual al correo.
+- **Login de cajeros (`POST /users/cajeros/login/`):** body `{ "username", "codigo_cajero" }`; **sin contraseña y sin JWT**; solo devuelve los datos del cajero si su `estado` es `activo`.
+- **Permisos por rol:** las operaciones sobre usuarios y cajeros verifican `user.is_admin()` (`rol == 'admin'`). Las ventas y productos solo verifican que exista un JWT válido, sin comprobar el rol.
+
+### Endpoints
+
+#### Usuarios y licencias de usuario (`/users/`)
+
+| Método | Ruta | Auth | Descripción |
+|---|---|---|---|
+| `POST` | `/users/login/` | Pública | Login de usuario; devuelve `tokens` y `user` |
+| `POST` | `/users/cajeros/login/` | Pública | Login de cajero con `username` + `codigo_cajero` (sin tokens) |
+| `POST` | `/users/refresh/` | Bearer | Renueva tokens usando `refresh` en el body (ver limitaciones) |
+| `POST` | `/users/logout/` | Bearer | Intenta invalidar el token y responde despedida |
+| `POST` | `/users/admin/register/` | Pública | Registra administrador + datos de tienda; genera `license_key` de 16 caracteres |
+| `GET` | `/users/admin/profile/` | Bearer | Perfil del usuario autenticado y su licencia activa (`@login_required` + usuario del JWT) |
+| `GET` | `/users/verify/license/?license_key=...` | Pública | Comprueba si la clave existe en `Users.license_key` y si está activada en `License` |
+| `POST` | `/users/activate/pos/` | Pública | Body `{ "license_key" }`; crea (o reutiliza) el registro `License` activo por 1 año |
+| `POST` | `/users/test/license/` | Bearer | Endpoint de prueba: crea una licencia nueva para el último usuario registrado |
+| `POST` | `/users/cajeros/create/` | Bearer admin | Crea cajero (`CajeroRegistrationForm`) |
+| `GET` | `/users/cajeros/list/` | Bearer admin | Lista todos los cajeros |
+| `GET` | `/users/cajeros/my/` | Bearer admin | Lista los cajeros creados por el admin autenticado |
+| `GET` | `/users/cajeros/list-by-tipo-tienda/?tipo_tienda=` | Bearer admin | Filtra cajeros por `general`, `farmacia` o `abarrotes` |
+| `GET` | `/users/cajeros/<id>/` | Bearer admin | Detalle de un cajero |
+| `PUT`/`PATCH` | `/users/cajeros/<id>/update/` | Bearer admin | Actualiza campos del cajero (valida `tipo_tienda` y correo único) |
+| `GET` | `/users/cajeros/<id>/tipo-tienda/` | Bearer admin | Consulta el tipo de tienda del cajero |
+| `PUT` | `/users/cajeros/<id>/tipo-tienda/update/` | Bearer admin | Cambia solo el `tipo_tienda` |
+| `DELETE` | `/users/cajeros/<id>/delete/` | Bearer admin | Elimina un cajero |
+| `GET` | `/users/list/` | Bearer admin | Lista todos los usuarios |
+| `GET` | `/users/<id>/` | Bearer admin | Detalle de un usuario |
+| `PUT`/`PATCH` | `/users/<id>/update/` | Bearer admin | Actualiza usuario (datos personales, rol, correo, configuración de tienda) |
+| `DELETE` | `/users/<id>/delete/` | Bearer admin | Elimina usuario (no permite eliminar al propio usuario autenticado) |
+
+#### Licencias (sin prefijo, montadas en la raíz)
+
+| Método | Ruta | Auth | Descripción |
+|---|---|---|---|
+| `GET` | `/` | Bearer (middleware) | JSON informativo; menciona `/license/api/generate/` y `/license/api/validate/`, pero **esas no son las rutas reales** |
+| `POST` | `/api/generate/` | Bearer (middleware) | Body `{ "count": 1..100 }`; genera claves aleatorias de 16 caracteres y las devuelve formateadas, **sin guardarlas en BD** |
+| `POST` | `/api/validate/` | Bearer (middleware) | Body `{ "license": "..." }`; valida solo el **formato** (16 alfanuméricos en mayúsculas, ignorando guiones), no consulta la BD |
+
+#### Ventas y productos (`/sales/`)
+
+| Método | Ruta | Auth | Descripción |
+|---|---|---|---|
+| `POST` | `/sales/create/` | Bearer | Crea una venta (`cliente_id`, `vendedor_id`, `caja_id`, totales, `metodo_pago`, `estado`, `observaciones`, `items[]`); genera `folio` `VENT-AAAAMMDDHHMMSS-XXXXXX` |
+| `GET` | `/sales/list/` | Bearer | Lista ventas; filtros opcionales `vendedor_id`, `estado`, `fecha_desde`, `fecha_hasta` |
+| `GET` | `/sales/<id>/` | Bearer | Detalle de venta con sus ítems |
+| `GET` | `/sales/cajeros/<vendedor_id>/ventas/` | Bearer | Ventas de un vendedor/cajero |
+| `POST` | `/sales/products/create/` | Bearer | Crea producto (solo acepta campos válidos del modelo) |
+| `GET` | `/sales/products/list/` | Bearer | Lista productos; filtros `activo`, `categoria` y `search` (nombre, código o marca) |
+| `GET` | `/sales/products/<id>/` | Bearer | Detalle de producto (incluye `stock_bajo`, fechas y campos farmacéuticos) |
+| `PUT`/`PATCH` | `/sales/products/<id>/update/` | Bearer | Actualiza producto (asigna cualquier atributo existente del modelo) |
+| `DELETE` | `/sales/products/<id>/delete/` | Bearer | Elimina producto (en cascada elimina sus `SaleItem` por `on_delete=CASCADE`) |
+
+> Respuestas uniformes: `{ "success": true|false, ... }`; errores con códigos como `MISSING_TOKEN`, `NOT_ADMIN`, `INVALID_CREDENTIALS`, `PRODUCT_NOT_FOUND`, `SERVER_ERROR`, etc.
+
+### Modelo de datos
+
+| Modelo | Tabla | Campos relevantes |
+|---|---|---|
+| `Users` (extiende `AbstractUser`) | `users_users` | `user_id` PK, `username`, `nombre`, `apellido`, `correo` (único), `password_hash`, `rol` (`cajero`/`admin`/`supervisor`), `activo`, `fecha_registro`, `ultimo_login`, `license_key` (único, 16), `tipo_tienda` (`farmacia`/`abarrotes`/`general`), `nombre_tienda`, `telefono_tienda`, `direccion_tienda`, `rfc_tienda`, `clave_interior`, `codigo_postal` |
+| `Cajero` | `users_cajero` | `cajero_id` PK, `codigo_cajero` (único), `nombre`, `apellido`, `username` (único), `correo` (único), `telefono`, `direccion`, `fecha_nacimiento`, `tipo_tienda`, `turno` (`matutino`/`vespertino`/`nocturno`/`mixto`), `estado` (`activo`/`inactivo`/`suspendido`), `salario_base`, `fecha_contratacion`, `fecha_creacion`, `creado_por` FK `Users`, `notas` |
+| `License` | `license_license` | `license_key` (único, 16), `user` FK, `status` (`active`/`inactive`/`expired`/`revoked`), `generated_at`, `expires_at`, `last_used`, `notes` |
+| `Product` | `products` | 60+ campos: `nombre`, `codigo` (único), `precio`, `stock`, `min_stock`, `categoria`, `store_type_id`, datos farmacéuticos (`registro_sanitario_cofepris`, `numero_lote`, `fecha_caducidad`, `laboratorio`, `principio_activo`, `concentracion`, `forma_farmaceutica`, `via_administracion`, `categoria_venta`, `edad_minima`, `temperatura_almacenamiento`, `requiere_receta`), SAT (`clave_producto_sat`, `clave_unidad_sat`, `unidad_medida`), comerciales, financieros, inventario avanzado, códigos (`sku`, `ean`, `upc`, `isbn`), `activo`, `vendible`, `visible_publico`, `destacado`, `created_by`, `updated_by`, `created_at`, `updated_at` |
+| `Sale` | `sales` | `folio` (único), `fecha_venta`, `subtotal`, `impuestos`, `descuento`, `total`, `metodo_pago` (`efectivo`/`tarjeta`/`transferencia`/`cheque`), `estado` (`completada`/`cancelada`/`pendiente`), `cliente` FK, `vendedor_id`, `caja_id`, `observaciones` |
+| `SaleItem` | `sale_items` | `sale` FK (`related_name='items'`), `product` FK, `cantidad`, `precio_unitario`, `descuento`, `impuesto`, `subtotal`, `total` |
+| `Client` | `clients` | `codigo_cliente`, `nombre`, `apellidos`, `email`, `telefono`, `direccion`, `rfc`, `tipo_cliente` (`regular`/`VIP`), `puntos_fidelidad`, `activo`, `notas` — **sin endpoints** |
+
+### Flujo de licencias
+
+1. Al registrarse un admin (`/users/admin/register/`), el formulario genera una clave aleatoria de 16 caracteres y la guarda en `Users.license_key`.
+2. Además, la señal `post_save` de `Users` (`src/apps/license/signals.py`) crea un registro en `License` con **otra** clave aleatoria distinta y expiración a 1 año. Esto deja dos claves: la del usuario (`Users.license_key`) y la generada por la señal.
+3. `/users/verify/license/` busca la clave en `Users.license_key` y comprueba si existe un `License` con esa misma clave (que no es el creado por la señal).
+4. `/users/activate/pos/` busca la clave en `Users.license_key`; si no hay `License` con esa clave, lo crea activo por 1 año; si ya existe, responde "POS ya activado anteriormente".
+5. `/api/generate/` y `/api/validate/` son utilitarios independientes: el primero genera claves sueltas sin persistirlas; el segundo solo valida el formato.
+
+### Limitaciones técnicas y de seguridad
+
+- **Blacklist de JWT no operativa:** `rest_framework_simplejwt.token_blacklist` no está en `INSTALLED_APPS`, y `/users/logout/` intenta blacklistear un *access token* como si fuera refresh (`RefreshToken(token)` falla y la función devuelve `False` sin error). Los tokens siguen siendo válidos hasta expirar.
+- **Renovación incómoda:** `/users/refresh/` no está exento en `JWTMiddleware`, así que exige un `access` vigente en el header; un access expirado no se puede renovar.
+- **Sin distinción de tipo de token:** `JWTManager.verify_token()` solo decodifica y lee `user_id`, por lo que un refresh token sirve como Bearer y un access token sirve en `/users/refresh/`.
+- **Contraseña en texto plano:** `AdminRegistrationForm.save()` asigna `user.password_hash = password1` (o la contraseña temporal) sin cifrar.
+- **Inconsistencia `activo` vs `is_active`:** login y middleware comprueban `is_active`; la API expone y actualiza `activo`.
+- **Ventas:** `create_sale` confía en los totales enviados por el cliente, no valida stock ni lo descuenta, no usa `transaction.atomic()` y no tiene endpoints de actualización/anulación. `caja_id` es un entero libre.
+- **Productos:** `update_product` hace `setattr` sobre cualquier atributo existente; `create_product` no valida reglas de negocio; el campo `store_type_id` no se filtra en listados; `client` no tiene API.
+- **Configuración de producción ausente:** `DEBUG = True`, `ALLOWED_HOSTS = []`, `SECRET_KEY` y credenciales MySQL (`root`/`root`, BD `admin_pos`) embebidas, `CORS_ALLOW_ALL_ORIGINS = True` (junto a una lista de orígenes locales), CSRF solo con orígenes locales. Los endpoints de licencias y usuarios están marcados `@csrf_exempt`.
+- **Rutas de licencias:** el JSON de la raíz anuncia `/license/api/...`, pero `adminpos/urls.py` incluye `src.apps.license.urls` en `''`, por lo que las rutas reales son `/api/generate/` y `/api/validate/`.
+
+### Ejecución local
+
+No hay `requirements.txt`; las dependencias se instalan a mano:
+
+```bash
+pip install "Django==5.2.7" djangorestframework djangorestframework-simplejwt django-cors-headers mysql-connector-python PyJWT
+```
+
+1. Crear en MySQL la base `admin_pos` (o ajustar credenciales en `adminpos/settings.py`).
+2. Aplicar migraciones y arrancar:
+
+```bash
+python manage.py migrate
+python manage.py runserver
+# API en http://localhost:8000
+```
+
+- No hay fixtures ni datos de ejemplo; el primer administrador se crea con `POST /users/admin/register/` (o con `createsuperuser` para el admin de Django en `/admin/`, donde no hay modelos registrados).
+- Ejemplos de peticiones y respuestas en `API_USERS_EJEMPLOS.json` y `API_MY_CAJEROS_EJEMPLO.json`.
+- `db.sql`, `db.sqlite3`, `package-lock.json` y `src/core/settings.py` **no se usan** en la ejecución actual.
+
+### Despliegue y mantenimiento
+
+- **No hay** `Dockerfile`, workflow de CI/CD ni configuración de servidor (WSGI/ASGI están los generados por Django: `adminpos/wsgi.py`, `adminpos/asgi.py`). Para producción habría que: usar variables de entorno, `DEBUG = False`, `ALLOWED_HOSTS`, CORS restringido, `SECRET_KEY` y credenciales seguras, y un servidor WSGI/ASGI (Gunicorn/Uvicorn) detrás de Nginx.
+- **Limpieza pendiente:** eliminar `src/core/settings.py` (duplicado sin uso), la app `api/` (no instalada), `db.sql`, `db.sqlite3`, `package-lock.json`, `ADD_TIPO_TIENDA_TO_SELLERS.sql` (apunta a una tabla `sellers` inexistente) y los 41 archivos `__pycache__/*.pyc` versionados; añadir `.gitignore` y `requirements.txt`; agregar tests reales (hoy `api/tests.py` es un stub de una app no instalada).
+- **Documentación:** el repositorio no incluye archivo `LICENSE`; es un proyecto privado.
+
+**Licencia:** sin archivo de licencia en el repositorio (proyecto privado).
